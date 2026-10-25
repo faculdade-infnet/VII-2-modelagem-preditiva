@@ -4,6 +4,6 @@
 
 ## Modo de Uso:
 
-- No projeto tem um arquivo pdf com todas as questões resolvidas com descrição das soluções implementadas
+- No projeto tem um arquivo \*.ypnb com todas as questões resolvidas.
 
 ![Descrição](documentos/enunciado_TP3.png)

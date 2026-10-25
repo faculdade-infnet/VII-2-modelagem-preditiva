@@ -1,9 +1,9 @@
 # Modelagem Preditiva e Construção de Agentes de IA
 
-# TP1 - Questões ()
+# TP1 - Questões (8)
 
 ## Modo de Uso:
 
-- No projeto tem um arquivo pdf com todas as questões resolvidas com descrição das soluções implementadas
+- No projeto tem um arquivo \*.ypnb com todas as questões resolvidas.
 
 ![Descrição](documentos/enunciado_TP1.png)
