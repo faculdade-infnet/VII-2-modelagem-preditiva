@@ -3,8 +3,7 @@ import os
 from dotenv import load_dotenv
 from agents import (
     Agent, Runner, AsyncOpenAI,
-    OpenAIChatCompletionsModel,
-    set_tracing_disabled
+    OpenAIChatCompletionsModel    
 )
 
 # lê o .env e carrega a chave como variável de ambiente
@@ -14,9 +13,6 @@ api_key = os.getenv("GROQ_API_KEY")
 # confere se a chave foi carregada, sem mostrar o valor dela
 if api_key:
     print("Chave GROQ_API_KEY encontrada no .env")
-
-    # desliga o tracing (ele mandaria os registros pra OpenAI)
-    set_tracing_disabled(True)
 
     # cliente apontando pro Groq
     client = AsyncOpenAI(

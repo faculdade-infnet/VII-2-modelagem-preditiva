@@ -4,7 +4,7 @@ Eu usei o **Groq** como LLM, porque ele tem uma API grátis e é compatível com
 
 ## 1. Conferir a versão do Python
 
-O SDK precisa do Python 3.11 ou mais novo.
+O `openai-agents` precisa do Python 3.10 ou mais novo. Eu usei o 3.10.
 
 ```powershell
 python --version
@@ -22,6 +22,22 @@ python -m venv .venv
 Obs.: `.venv` é a pasta do ambiente virtual. Ela é diferente do `.env`, que é o arquivo da chave.
 
 ## 3. Instalar as bibliotecas
+
+Com o ambiente ativado:
+
+```powershell
+pip install openai-agents python-dotenv pandas scikit-learn
+```
+
+- `openai-agents`: o SDK de agentes (no código o import é `from agents import ...`)
+- `python-dotenv`: lê o arquivo `.env`
+- `pandas` e `scikit-learn`: usados no `pipeline_final_churn.py`
+
+Pra ver a versão instalada do SDK:
+
+```powershell
+pip show openai-agents
+```
 
 As versões ficam registradas no `requirements.txt`. Pra instalar tudo de uma vez em outro computador:
 
@@ -41,6 +57,7 @@ A chave nunca vai escrita no código. Ela fica num arquivo `.env` na pasta do pr
 
 ```txt
 GROQ_API_KEY=sua-chave-aqui
+OPENAI_AGENTS_DISABLE_TRACING=1
 ```
 
 Cuidado com o formato do `.env`: sem `$env:`, sem aspas e sem espaço antes ou depois do `=`.
@@ -86,4 +103,4 @@ Chave GROQ_API_KEY encontrada no .env
 Resposta do agente: Ambiente configurado com sucesso.
 ```
 
-Também uso `set_tracing_disabled(True)` pra desligar o tracing, que tentaria mandar os registros pra OpenAI.
+O tracing fica desligado pela variável `OPENAI_AGENTS_DISABLE_TRACING=1` no `.env`, porque ele tentaria mandar os registros pra OpenAI.

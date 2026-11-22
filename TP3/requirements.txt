@@ -29,9 +29,9 @@ pydantic==2.14.4
 pydantic_core==2.50.5
 PyJWT==2.15.1
 python-dateutil==3.0.0
+python-dotenv==1.2.4
 python-multipart==0.0.32
 pytz==2026.6
-pywin32==312
 referencing==0.37.0
 requests==2.34.2
 rpds-py==0.30.0
