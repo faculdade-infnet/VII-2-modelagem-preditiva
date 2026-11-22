@@ -1,2 +1,2 @@
-foi somente um arquivo
-samuel_hermany_DR3_TP1.ipynb da pasta AT
+um um arquivo zip
+samuel_hermany_DR3_TP1.zup da pasta TP3

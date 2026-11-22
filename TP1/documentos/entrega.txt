@@ -1,2 +1,2 @@
 foi somente um arquivo
-samuel_hermany_DR3_TP1.ipynb da pasta AT
+samuel_hermany_DR3_TP1.ipynb da pasta Tp1
