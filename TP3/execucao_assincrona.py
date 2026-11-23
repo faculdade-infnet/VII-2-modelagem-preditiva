@@ -15,9 +15,9 @@ async def perguntar(pergunta):
 async def main():
     # 2 perguntas de usuários diferentes chegando ao mesmo tempo no painel
     perguntas = [
-        "O assinante CLI-01830 está no plano premium há 3 meses, usa 2 horas por semana "
+        "Um assinante do plano premium, com 3 meses de assinatura, usa 2 horas por semana "
         "e fez 4 reclamações. Qual o risco dele cancelar e o que o time deve fazer?",
-        "O assinante CLI-01150 está no plano basico há 40 meses, usa 15 horas por semana "
+        "Um assinante do plano basico, com 40 meses de assinatura, usa 15 horas por semana "
         "e nunca fez reclamação. Qual o risco dele cancelar e o que o time deve fazer?",
     ]
 

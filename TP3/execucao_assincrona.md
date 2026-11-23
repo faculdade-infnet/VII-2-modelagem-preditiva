@@ -18,21 +18,19 @@ Pra estimar o tempo sequencial, somei o tempo de cada chamada, porque se fosse u
 
 ## Resultado
 
-| Chamada | Assinante                                        | categoria_risco | confianca | Tempo |
-| ------- | ------------------------------------------------ | --------------- | --------- | ----- |
-| 1       | CLI-01830 (premium, 3 meses, 4 reclamações)      | alto            | 0.86      | 0.83s |
-| 2       | CLI-01150 (basico, 40 meses, nenhuma reclamação) | baixo           | 0.95      | 0.97s |
+- **Chamada 1:** assinante premium, 3 meses, 4 reclamações → risco **alto**, confiança 0.85, levou **0.92s**
+- **Chamada 2:** assinante basico, 40 meses, nenhuma reclamação → risco **baixo**, confiança 0.85, levou **0.84s**
 
-- **Tempo total com `asyncio.gather`:** 0.97s
-- **Estimativa do tempo sequencial (soma das chamadas):** 1.80s
+- **Tempo total com `asyncio.gather`:** 0.92s
+- **Estimativa do tempo sequencial (soma das chamadas):** 1.76s
 
 ## Comparação
 
-- No assíncrono, o tempo total (0.97s) ficou praticamente igual ao tempo da chamada mais demorada (0.97s), porque as duas rodaram ao mesmo tempo.
-- No sequencial, o tempo seria a soma das duas (1.80s), quase o dobro.
+- No assíncrono, o tempo total (0.92s) ficou praticamente igual ao tempo da chamada mais demorada (0.92s), porque as duas rodaram ao mesmo tempo.
+- No sequencial, o tempo seria a soma das duas (1.76s), quase o dobro.
 - Com mais perguntas chegando juntas, a diferença ficaria ainda maior: no sequencial o tempo vai somando, e no assíncrono fica perto do tempo da pergunta mais lenta.
 
 ## Observações
 
 - Na primeira vez que rodei, deu o erro 400 `json_validate_failed` do Groq: o modelo `openai/gpt-oss-20b` às vezes gera uma resposta que não bate com o esquema Pydantic. Troquei pro `openai/gpt-oss-120b` no `agente_saida_estruturada.py` e funcionou.
-- Como a chamada 1 terminou antes da 2, aqui a ordem bateu, mas no assíncrono não dá pra contar com a ordem: a primeira pergunta disparada não chega necessariamente primeiro.
+- A chamada 2 terminou antes da 1 (0.84s contra 0.92s), mesmo tendo sido disparada depois. Isso mostra que no assíncrono não dá pra contar com a ordem: a primeira pergunta disparada não chega necessariamente primeiro.

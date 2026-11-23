@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-load_dotenv()   # carrega o GROQ_API_KEY
+load_dotenv()   # carrega o GROQ_API_KEY e o OPENAI_AGENTS_DISABLE_TRACING do .env
 import os
 import sys
 from pydantic import BaseModel, Field
@@ -28,8 +28,10 @@ def criar_modelo() -> OpenAIChatCompletionsModel:
 agent = Agent(
     name="Assistente de cancelamento NeoStream",
     instructions=instructions + """
-Quando receber dados de um assinante, avalie o risco dele cancelar a assinatura
-e preencha todos os campos do esquema de saída:
+Além de tirar dúvidas da política, você também ajuda o time de retenção a avaliar
+o risco de um assinante cancelar. Isso faz parte do seu trabalho, mesmo não estando na política.
+Quando receber dados de um assinante, avalie o risco com base nesses dados
+e responda sempre preenchendo todos os campos do esquema de saída:
 - categoria_risco: baixo, medio ou alto
 - recomendacao: o que o time de retenção deve fazer com esse assinante
 - confianca: um número de 0 a 1 dizendo o quanto você tem certeza
@@ -44,7 +46,7 @@ if __name__ == "__main__":
         pergunta = sys.argv[1]
     else:
         pergunta = (
-            "O assinante CLI-01830 está no plano premium há 3 meses, usa 2 horas por semana "
+            "Um assinante do plano premium, com 3 meses de assinatura, usa 2 horas por semana "
             "e fez 4 reclamações. Qual o risco dele cancelar e o que o time deve fazer?"
         )
 
