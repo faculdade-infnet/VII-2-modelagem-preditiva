@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-load_dotenv()   # carrega o GROQ_API_KEY e o OPENAI_AGENTS_DISABLE_TRACING do .env
+load_dotenv()   # carrega o GROQ_API_KEY
 import os
 import sys
 from openai import AsyncOpenAI
