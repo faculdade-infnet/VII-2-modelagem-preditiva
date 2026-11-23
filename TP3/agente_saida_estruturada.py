@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-load_dotenv()   # carrega o GROQ_API_KEY e o OPENAI_AGENTS_DISABLE_TRACING do .env
+load_dotenv()   # carrega o GROQ_API_KEY
 import os
 import sys
 from pydantic import BaseModel, Field
@@ -8,7 +8,7 @@ from agents import Agent, Runner, OpenAIChatCompletionsModel
 from primeiro_agente import instructions   # as instructions do agente do Exercício 4
 
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
-GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_MODEL = "openai/gpt-oss-120b"
 
 
 # esquema Pydantic: o formato que o agente tem que preencher na resposta
