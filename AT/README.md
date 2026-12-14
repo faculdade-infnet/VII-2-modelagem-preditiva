@@ -2,16 +2,25 @@
 
 ## Estrutura
 
-- `modelagem_churn.ipynb` — Exercícios 1 a 7 (notebook com código e gráficos)
-- `config_agente.py` — Exercício 9 (agente com memória de curto prazo)
-- `saida_estruturada_assincrona.py` — Exercício 10 (saída Pydantic + asyncio.gather)
-- `tool_campos_entrada.py` — Exercício 11 (ferramenta com @function_tool e entrada tipada)
-- `api_http.py` — Exercício 12 (API Flask servindo o pipeline treinado)
-- `agente_api.py` — Exercício 12 (agente que consulta a API via requests)
-- `memoria.py` — Exercício 13 (memória curto e longo prazo em SQLite)
-- `sistema_agente_churn.py` — Exercício 14 (sistema ponta a ponta)
-- `pipeline_teleconnect.pkl` — Pipeline treinado no Exercício 3
-- `relatorio.pdf` — Exercícios 8 a 14 (texto e evidências)
+| Exercício | Arquivo                           | Descrição                                               |
+| --------- | --------------------------------- | ------------------------------------------------------- |
+| 1 a 7     | `modelagem_churn.ipynb`           | Notebook com código, gráficos e blocos de texto         |
+| 3         | `pipeline_class_churn.py`         | Script que gera o Pipeline de classificação             |
+| 3         | `pipeline.joblib`                 | Pipeline treinado salvo com joblib                      |
+| 3         | `pipeline_teleconnect.pkl`        | Pipeline treinado salvo com pickle (usado pela API)     |
+| 8 a 14    | `relatorio.pdf`                   | Respostas textuais e evidências de execução             |
+| 9         | `config_agente.py`                | Agente com memória de curto prazo                       |
+| 10        | `saida_estruturada_assincrona.py` | Saída Pydantic + execução assíncrona com asyncio.gather |
+| 11        | `tool_campos_entrada.py`          | Ferramenta com @function_tool e entrada tipada          |
+| 12        | `api_http.py`                     | API Flask servindo o pipeline treinado                  |
+| 12        | `agente_api.py`                   | Agente que consulta a API via requests                  |
+| 13        | `memoria.py`                      | Memória de curto e longo prazo em SQLite                |
+| 14        | `sistema_agente_churn.py`         | Sistema completo ponta a ponta                          |
+
+Outros arquivos:
+
+- `.env.example` — Exemplo de variáveis de ambiente
+- `requirements.txt` — Dependências do projeto
 
 ## Configuração do ambiente
 
